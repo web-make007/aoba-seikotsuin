@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あおば整骨院 | 鳴門市撫養町のトリガーポイント療法・土日祝対応</title>
+<meta name="description" content="あおば整骨院は、筋肉深部のトリガーポイントへ直接アプローチする根本改善型の整骨院です。肩こり・腰痛・頭痛・自律神経の乱れなど慢性症状に対応。鳴門市撫養町立岩元地、近隣駐車場あり、土日祝・20時まで営業。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+/* ===== Hero ===== */
+.hero {
+  background: var(--color-bg-cream);
+  padding: 40px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  left: -60px;
+  bottom: -40px;
+  width: 200px;
+  height: 200px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 Q30 30 20 60 Q35 50 50 50 Q65 50 80 60 Q70 30 50 10' fill='%237ba556' opacity='0.18'/></svg>") no-repeat center / contain;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-family: var(--font-jp-serif);
+  font-size: 44px;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  color: var(--color-primary-dark);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.hero h1 .highlight {
+  background: linear-gradient(transparent 65%, rgba(232,177,74,0.35) 65%);
+}
+.hero-lead {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--color-text-sub);
+  margin-bottom: 28px;
+}
+.hero-cta { display: grid; gap: 12px; max-width: 380px; }
+.hero-cta .btn { padding: 16px 24px; }
+.hero-cta .btn svg { flex-shrink: 0; }
+
+.hero-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-features {
+  margin-top: 36px;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-light);
+  position: relative;
+  z-index: 1;
+}
+.hero-feat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-feat-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-primary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-dark);
+  flex-shrink: 0;
+}
+.hero-feat-text strong {
+  display: block;
+  font-size: 13px;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+.hero-feat-text span {
+  font-size: 11px;
+  color: var(--color-text-sub);
+}
+
+/* ===== Reasons ===== */
+.reasons {
+  padding: 72px 0;
+  background: #fff;
+}
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.reason-card {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.reason-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+.reason-icon {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 16px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reason-card h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 17px;
+  margin: 0 0 10px;
+  color: var(--color-primary-dark);
+}
+.reason-card p {
+  font-size: 13px;
+  color: var(--color-text-sub);
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ===== Symptoms ===== */
+.symptoms {
+  padding: 72px 0;
+  background: var(--color-bg-cream);
+}
+.symptoms-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.symptom-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 24px 16px 18px;
+  text-align: center;
+  border: 1px solid var(--color-border-light);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.symptom-card:hover {
+  border-color: var(--color-primary-light);
+  background: var(--color-primary-bg);
+  transform: translateY(-3px);
+}
+.symptom-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+}
+.symptom-card span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.symptoms-more {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-primary);
+}
+.symptoms-more a:hover { text-decoration: underline; }
+
+/* ===== Flow ===== */
+.flow { padding: 72px 0; background: #fff; }
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+}
+.flow-step {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-md);
+  padding: 28px 16px 20px;
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--color-border-light);
+}
+.flow-step::after {
+  content: "›";
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-primary-light);
+  font-size: 28px;
+  font-weight: 300;
+  z-index: 2;
+}
+.flow-step:last-child::after { display: none; }
+.flow-num {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.flow-icon {
+  width: 80px; height: 80px; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary-dark);
+}
+.flow-step h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px;
+  margin: 0 0 6px;
+  color: var(--color-primary-dark);
+}
+.flow-step p { font-size: 11.5px; color: var(--color-text-sub); margin: 0; line-height: 1.7; }
+.flow-more { text-align: center; margin-top: 28px; font-size: 13px; color: var(--color-primary); }
+
+/* ===== Voice + Map ===== */
+.voice-map {
+  padding: 72px 0;
+  background: var(--color-bg-cream);
+}
+.voice-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.voice-block h3, .map-block h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  margin: 0 0 16px;
+  color: var(--color-primary-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.voice-block h3 .more, .map-block h3 .more {
+  font-size: 12px; color: var(--color-primary); font-weight: 400; font-family: var(--font-jp);
+}
+.voice-list { display: grid; gap: 12px; }
+.voice-item {
+  background: #fff; border-radius: var(--radius-md); padding: 16px;
+  display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start;
+  border: 1px solid var(--color-border-light);
+  transition: transform 0.2s ease;
+}
+.voice-item:hover { transform: translateX(4px); }
+.voice-avatar {
+  width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+}
+.voice-text strong { display: block; font-size: 13px; color: var(--color-primary-dark); margin-bottom: 4px; }
+.voice-text p { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.7; }
+.voice-meta { font-size: 10px; color: var(--color-text-light); margin-top: 6px; }
+
+.map-pane {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  height: 320px;
+  position: relative;
+  overflow: hidden;
+}
+.map-pane svg { width: 100%; height: 100%; display: block; }
+
+/* ===== Staff + Access ===== */
+.staff-access {
+  padding: 72px 0;
+  background: #fff;
+}
+.staff-access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.staff-block h3, .access-block h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  margin: 0 0 16px;
+  color: var(--color-primary-dark);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.staff-block h3 .more, .access-block h3 .more {
+  font-size: 12px; color: var(--color-primary); font-weight: 400; font-family: var(--font-jp);
+}
+.staff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.staff-card { text-align: center; }
+.staff-photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.staff-card h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px;
+  margin: 0 0 2px;
+  color: var(--color-primary-dark);
+}
+.staff-role { font-size: 11px; color: var(--color-text-sub); }
+.staff-cert { font-size: 10px; color: var(--color-text-light); margin-top: 4px; }
+
+.access-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.access-info-item {
+  background: var(--color-bg-cream);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.access-info-item strong { display: block; color: var(--color-primary-dark); margin-bottom: 3px; font-size: 11px; }
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+}
+.hours-table th, .hours-table td {
+  padding: 10px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border-light);
+  border-right: 1px solid var(--color-border-light);
+}
+.hours-table th {
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+.hours-table th:first-child, .hours-table td:first-child {
+  background: var(--color-bg-cream);
+  font-weight: 600;
+  text-align: left;
+  padding-left: 12px;
+}
+.hours-table tr:last-child td { border-bottom: none; }
+.hours-table td:last-child, .hours-table th:last-child { border-right: none; }
+.hours-dot { color: var(--color-primary); font-size: 14px; }
+.hours-cross { color: var(--color-text-light); }
+
+.access-mini-map {
+  background: #fff; border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md); height: 140px; margin-top: 12px;
+  overflow: hidden;
+}
+
+/* ===== FAQ ===== */
+.home-faq { padding: 56px 0; background: var(--color-bg-cream); }
+.home-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.faq-item-mini {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.faq-item-mini:hover { border-color: var(--color-primary); transform: translateX(2px); }
+.faq-item-mini .q { color: var(--color-primary); font-weight: 700; font-family: var(--font-mono); }
+.home-faq-more { text-align: center; font-size: 13px; color: var(--color-primary); margin-top: 24px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .hero { padding: 24px 0 32px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero h1 { font-size: 28px; }
+  .hero-features { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; }
+  .hero-feat-text strong { font-size: 12px; }
+
+  .reasons-grid { grid-template-columns: 1fr; gap: 14px; }
+  .reason-card { padding: 24px 18px; }
+
+  .symptoms-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow-grid { grid-template-columns: 1fr 1fr; }
+  .flow-step::after { display: none; }
+
+  .voice-map-grid, .staff-access-grid, .home-faq-grid { grid-template-columns: 1fr; }
+  .staff-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .access-info { grid-template-columns: 1fr; }
+
+  .reasons, .symptoms, .flow, .voice-map, .staff-access { padding: 44px 0; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 24px; }
+  .symptoms-grid { grid-template-columns: 1fr 1fr; }
+  .staff-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content reveal">
+        <h1>諦めていた痛みを、<br><span class="highlight">素早く根本改善へ。</span></h1>
+        <p class="hero-lead">
+          筋肉深部のトリガーポイントを直接刺激する独自手技療法で、<br>
+          肩こり・腰痛・頭痛・自律神経の乱れに向き合います。
+        </p>
+        <div class="hero-cta">
+          <a href="#reserve" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            ご予約・お問い合わせ
+          </a>
+          <a href="#reserve" class="btn btn-outline btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            お問い合わせ
+          </a>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <img src="img/pho_job_01.png" alt="施術中の様子" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+
+    <div class="hero-features reveal">
+      <div class="hero-feat">
+        <div class="hero-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="hero-feat-text">
+          <strong>土日祝・20時まで診療</strong>
+          <span>10:00〜14:00・16:00〜20:00受付</span>
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        </div>
+        <div class="hero-feat-text">
+          <strong>予約優先制</strong>
+          <span>待ち時間を少なく</span>
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="hero-feat-text">
+          <strong>保険診療対応</strong>
+          <span>実費メニューも用意</span>
+        </div>
+      </div>
+      <div class="hero-feat">
+        <div class="hero-feat-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="hero-feat-text">
+          <strong>駐車場あり</strong>
+          <span>お車でも通いやすい</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reasons ===== -->
+<section class="reasons">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="en">REASONS</span>
+      <h2>あおば整骨院が選ばれる理由</h2>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card reveal">
+        <div class="reason-icon">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 44h40l-4 12H16z"/>
+            <circle cx="20" cy="28" r="4"/>
+            <path d="M32 24c4 0 8 4 8 12"/>
+            <path d="M16 44c0-6 4-12 12-12"/>
+          </svg>
+        </div>
+        <h3>土日祝・20時まで通いやすい</h3>
+        <p>火・木・金・土・日対応で、<br>平日夜や週末しか通えない方も<br>無理なく通い続けられます。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="22" r="8"/>
+            <path d="M16 52c0-9 7-16 16-16s16 7 16 16"/>
+            <circle cx="48" cy="20" r="3"/>
+            <circle cx="16" cy="20" r="3"/>
+          </svg>
+        </div>
+        <h3>予約優先で待ち時間を短く</h3>
+        <p>予約優先制のため、<br>忙しい方も予定に合わせて<br>効率よく通院できます。</p>
+      </div>
+      <div class="reason-card reveal">
+        <div class="reason-icon">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 50c-10-6-18-14-18-24a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 10-8 18-18 24z"/>
+          </svg>
+        </div>
+        <h3>根本原因にアプローチ</h3>
+        <p>筋肉深部の痛みの引き金に着目し、<br>慢性症状の早期改善と<br>再発しにくい体づくりを目指します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Symptoms ===== -->
+<section class="symptoms">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="en">SYMPTOMS</span>
+      <h2>こんなお悩みはありませんか?</h2>
+    </div>
+    <div class="symptoms-grid">
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="10" r="4"/><path d="M10 32V22a8 8 0 0 1 16 0v10"/><path d="M14 22L10 32M22 22l4 10" stroke-linecap="round"/></svg></div><span>腰痛</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="9" r="3.5"/><path d="M10 22c0-4 3-7 8-7s8 3 8 7" /><path d="M8 32l4-10M28 32l-4-10" stroke-linecap="round"/></svg></div><span>肩こり</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="11" r="5"/><path d="M12 24c2 0 4-2 6-2s4 2 6 2" /><circle cx="14" cy="22" r="1.2" fill="currentColor"/><circle cx="22" cy="22" r="1.2" fill="currentColor"/></svg></div><span>首の痛み</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="8" r="3"/><path d="M14 14a8 12 0 0 0 0 14"/><path d="M22 14a8 12 0 0 1 0 14"/><circle cx="13" cy="22" r="2.5"/></svg></div><span>頭痛</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="8" r="3"/><path d="M14 12c-2 4-3 8-3 14M22 12c2 4 3 8 3 14"/><path d="M11 26h14" stroke-linecap="round"/></svg></div><span>膝痛</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="14" cy="7" r="2.5"/><path d="M9 16l4-3 4 3 6-2 5 4"/><path d="M11 30l3-9 5-3 5 8 4 4" stroke-linecap="round"/></svg></div><span>慢性痛</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="18" cy="10" r="5"/><path d="M13 22c-1 4-1 8 5 8s6-4 5-8" /><path d="M15 28h6" stroke-linecap="round"/></svg></div><span>自律神経の乱れ</span></a>
+      <a href="symptoms.html" class="symptom-card reveal"><div class="symptom-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="14" width="14" height="9" rx="2"/><circle cx="10" cy="25" r="2"/><circle cx="17" cy="25" r="2"/><path d="M22 18l4-2 5 4" stroke-linecap="round"/><path d="M27 8l-2 4 4-1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>慢性的な不調</span></a>
+    </div>
+    <div class="symptoms-more"><a href="symptoms.html">症状・お悩み一覧へ ›</a></div>
+  </div>
+</section>
+
+<!-- ===== Flow ===== -->
+<section class="flow">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="en">FLOW</span>
+      <h2>施術の流れ</h2>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step reveal">
+        <div class="flow-num">1</div>
+        <div class="flow-icon"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="44" rx="3"/><path d="M22 22h20M22 30h20M22 38h14"/></svg></div>
+        <h4>カウンセリング・受付</h4>
+        <p>お悩みや生活習慣を丁寧に伺い、適切な施術プランをご提案します。</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">2</div>
+        <div class="flow-icon"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12v40M14 32h36" /><circle cx="32" cy="32" r="20"/></svg></div>
+        <h4>姿勢分析と検査</h4>
+        <p>姿勢測定や可動域、骨盤の歪みなどから根本原因を見つけ出します。</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">3</div>
+        <div class="flow-icon"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32c10-8 16-8 22 0s12 8 22 0"/><path d="M10 42c10-8 16-8 22 0s12 8 22 0"/></svg></div>
+        <h4>施術</h4>
+        <p>国家資格を持つスタッフが、お一人ひとりに合った手技で丁寧に施術します。</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">4</div>
+        <div class="flow-icon"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="22" r="8"/><path d="M14 54c0-10 8-18 18-18s18 8 18 18"/></svg></div>
+        <h4>アフターケア・生活指導</h4>
+        <p>再発予防のセルフケアやアドバイスをご案内します。</p>
+      </div>
+    </div>
+    <div class="flow-more"><a href="flow.html">施術の流れを詳しく見る ›</a></div>
+  </div>
+</section>
+
+<!-- ===== Voice + Map ===== -->
+<section class="voice-map">
+  <div class="container">
+    <div class="voice-map-grid">
+      <div class="voice-block reveal">
+        <h3>患者さまの声 <a href="voice.html" class="more">もっと見る ›</a></h3>
+        <div class="voice-list">
+          <div class="voice-item">
+            <div class="voice-avatar"><img src="img/ダウンロード (1).jpeg" alt="50代男性" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="voice-text">
+              <strong>ぎっくり腰が一度でかなり楽に</strong>
+              <p>ぎっくり腰でほとんど動けない状態でしたが、一度の施術でかなりすっきりしました。先生の腕は本当に素晴らしいです。</p>
+              <div class="voice-meta">50代・男性 / ぎっくり腰</div>
+            </div>
+          </div>
+          <div class="voice-item">
+            <div class="voice-avatar"><img src="img/ダウンロード (2).jpeg" alt="30代女性" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="voice-text">
+              <strong>慢性症状後の頭痛が改善</strong>
+              <p>事故後の頭痛で困っていましたが、保険会社への対応も丁寧で安心して通院できました。症状も着実に改善しています。</p>
+              <div class="voice-meta">30代・女性 / 慢性症状</div>
+            </div>
+          </div>
+          <div class="voice-item">
+            <div class="voice-avatar"><img src="img/images.jpeg" alt="40代男性" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div class="voice-text">
+              <strong>がっつり治療してもらえて完治</strong>
+              <p>他院でなかなか良くならなかった腰痛が、こちらではしっかりと原因から治療してもらえ、本当に助かりました。</p>
+              <div class="voice-meta">40代・男性 / 腰痛</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-block reveal">
+        <h3>院情報・アクセス <a href="access.html" class="more">詳しく見る ›</a></h3>
+        <div class="map-pane">
+          <iframe
+            src="https://www.google.com/maps?q=%E3%81%82%E3%81%8A%E3%81%B0%E6%95%B4%E9%AA%A8%E9%99%A2+%E5%BE%B3%E5%B3%B6%E7%9C%8C%E9%B3%B4%E9%96%80%E5%B8%82%E6%92%AB%E9%A4%8A%E7%94%BA%E7%AB%8B%E5%B2%A9%E5%85%83%E5%9C%B0296-104&output=embed"
+            width="100%" height="100%" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="あおば整骨院 地図"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Staff + Access ===== -->
+<section class="staff-access">
+  <div class="container staff-access-grid">
+    <div class="staff-block reveal">
+      <h3>スタッフ紹介 <a href="staff.html" class="more">もっと見る ›</a></h3>
+      <div class="staff-grid">
+        <div class="staff-card">
+          <div class="staff-photo"><img src="img/22a366_d13990ea97ae42688c96105563f96ac2~mv2.avif" alt="院長" style="width:100%;height:100%;object-fit:cover;"></div>
+          <h4>院長</h4>
+          <div class="staff-role">院長</div>
+          <div class="staff-cert">柔道整復師<br>まで営業</div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-photo"><img src="img/incho-02.jpg" alt="スタッフ" style="width:100%;height:100%;object-fit:cover;"></div>
+          <h4>スタッフ</h4>
+          <div class="staff-role">施術スタッフ</div>
+          <div class="staff-cert">柔道整復師<br>まで営業</div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-photo"><img src="img/22a366_6f2720c31df3458b9d543d411013a647~mv2.avif" alt="スタッフ" style="width:100%;height:100%;object-fit:cover;"></div>
+          <h4>スタッフ</h4>
+          <div class="staff-role">施術スタッフ</div>
+          <div class="staff-cert">柔道整復師<br>まで営業</div>
+        </div>
+      </div>
+    </div>
+    <div class="access-block reveal">
+      <h3>院情報・アクセス <a href="access.html" class="more">詳しく見る ›</a></h3>
+      <div class="access-info">
+        <div class="access-info-item"><strong>住所</strong>〒772-0002<br>鳴門市撫養町立岩元地296-104<br>（近隣駐車場あり）</div>
+        <div class="access-info-item"><strong>アクセス</strong>鳴門市撫養町立岩元地<br>近隣駐車場あり</div>
+      </div>
+      <table class="hours-table">
+        <thead>
+          <tr><th>受付時間</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日・祝</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00〜14:00</td><td class="hours-cross">−</td><td class="hours-dot">●</td><td class="hours-cross">−</td><td class="hours-dot">●</td><td class="hours-dot">●</td><td class="hours-dot">●</td><td class="hours-dot">●</td></tr>
+          <tr><td>16:00〜20:00</td><td class="hours-cross">−</td><td class="hours-dot">●</td><td class="hours-cross">−</td><td class="hours-dot">●</td><td class="hours-dot">●</td><td class="hours-dot">●</td><td class="hours-dot">●</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:11px;color:var(--color-text-light);margin-top:8px;">※月曜・水曜は休院です。祝日は曜日に準じて対応します。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ Mini ===== -->
+<section class="home-faq">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="en">FAQ</span>
+      <h2>よくあるご質問</h2>
+    </div>
+    <div class="home-faq-grid">
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> 予約は必要ですか?</a>
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> 駐車場はありますか?</a>
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> 健康保険は使えますか?</a>
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> 営業時間を教えてください</a>
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> どのくらいの間隔で通えばいいですか?</a>
+      <a href="access.html" class="faq-item-mini reveal"><span class="q">Q</span> 慢性症状後でも診てもらえますか?</a>
+    </div>
+    <div class="home-faq-more"><a href="faq.html">よくあるご質問をすべて見る ›</a></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/site.js"></script>
+<script>UdaiSite.init('home');</script>
+</body>
+</html>

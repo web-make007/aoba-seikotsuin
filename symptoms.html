@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>症状・お悩み | あおば整骨院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.section-h {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  color: var(--color-primary-dark);
+  display: flex; align-items: center; gap: 10px;
+  margin: 40px 0 20px;
+  font-weight: 600;
+}
+.section-h .en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* チェックリスト */
+.checklist-card {
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-bottom: 8px;
+}
+.checklist-card h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 19px;
+  color: var(--color-primary-dark);
+  margin: 0 0 6px;
+}
+.checklist-card .desc {
+  font-size: 13px;
+  color: var(--color-text-sub);
+  margin: 0 0 16px;
+}
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+}
+.checklist-grid label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+  padding: 6px 0;
+  cursor: pointer;
+  user-select: none;
+}
+.checklist-grid input { display: none; }
+.checklist-grid .box {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--color-primary-light);
+  border-radius: 4px;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.checklist-grid .box svg { opacity: 0; transition: opacity 0.15s;}
+.checklist-grid input:checked + .box { background: var(--color-primary); border-color: var(--color-primary);}
+.checklist-grid input:checked + .box svg { opacity: 1; }
+.checklist-grid input:checked ~ .lbl { color: var(--color-primary-dark); font-weight: 500;}
+
+/* カテゴリタブ */
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.cat-tab {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: var(--font-jp);
+}
+.cat-tab:hover { border-color: var(--color-primary); color: var(--color-primary-dark);}
+.cat-tab.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* 症状カード */
+.symptoms-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.symptom-block {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+}
+.symptom-block:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+.symptom-block .head {
+  position: relative;
+  height: 130px;
+  background: var(--color-bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.symptom-block .head img { width: 100%; height: 100%; object-fit: cover; display: block;}
+.symptom-block .tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: rgba(255,255,255,0.95);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-jp);
+}
+.symptom-block .body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.symptom-block h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 16px;
+  color: var(--color-primary-dark);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.symptom-block h4 .ic { color: var(--color-primary); display: flex;}
+.symptom-block .lead {
+  font-size: 12.5px;
+  color: var(--color-text-sub);
+  line-height: 1.85;
+  margin: 0 0 12px;
+  flex: 1;
+}
+.symptom-block .signs {
+  font-size: 11.5px;
+  color: var(--color-text);
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.symptom-block .signs strong { color: var(--color-primary-dark); display: block; margin-bottom: 2px; font-size: 11px; font-family: var(--font-jp-serif);}
+.symptom-block .more {
+  font-size: 12px;
+  color: var(--color-primary);
+  font-family: var(--font-jp-serif);
+  align-self: flex-start;
+}
+
+/* 治療アプローチ */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.approach-card {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  text-align: center;
+}
+.approach-card .ic {
+  width: 52px; height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--color-primary-bg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.approach-card h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: var(--color-primary-dark);
+}
+.approach-card p { font-size: 11.5px; color: var(--color-text-sub); margin: 0; line-height: 1.8;}
+
+/* CTA */
+.consult-cta {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-radius: var(--radius-md);
+  padding: 32px 36px;
+  color: #fff;
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.consult-cta h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.consult-cta p { font-size: 13px; margin: 0; opacity: 0.92; line-height: 1.85;}
+.consult-cta .btns { display: flex; gap: 10px; flex-wrap: wrap;}
+.consult-cta .btn {
+  white-space: nowrap;
+}
+
+/* FAQ-mini reuse */
+.faq-mini-list { display: grid; gap: 10px; margin-top: 12px;}
+.faq-mini-list > div {
+  background: #fff;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.faq-mini-list > div:hover { border-color: var(--color-primary); }
+.faq-mini-list .l { display: flex; gap: 10px; align-items: center; }
+.faq-mini-list .q { color: var(--color-primary); font-family: var(--font-mono); font-weight: 700; }
+.faq-mini-list .chev { color: var(--color-text-light); }
+
+@media (max-width: 960px) {
+  .checklist-grid { grid-template-columns: 1fr;}
+  .symptoms-list { grid-template-columns: 1fr;}
+  .approach-grid { grid-template-columns: 1fr 1fr;}
+  .consult-cta { grid-template-columns: 1fr; padding: 24px;}
+  .checklist-card { padding: 22px;}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <ol>
+      <li><a href="index.html">あおば整骨院トップ</a></li>
+      <li>症状・お悩み</li>
+    </ol>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-icon reveal">
+      <div class="icon-circle">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="22" r="9"/>
+          <path d="M16 56c0-9 7-16 16-16s16 7 16 16"/>
+          <path d="M44 14l3 3M48 18l4-4"/>
+        </svg>
+      </div>
+      <div class="ja">症状・<br>お悩み</div>
+    </div>
+    <div class="page-hero-title reveal">
+      <h1>症状・お悩み</h1>
+      <p class="lead">
+        肩こり・腰痛・頭痛・自律神経の乱れなど、慢性的な症状に幅広く対応しています。<br>
+        「これって診てもらえるかな?」と迷ったら、まずはお気軽にご相談ください。
+      </p>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav">
+        <ul>
+          <li><a href="symptoms.html" class="active">症状一覧</a></li>
+          <li><a href="#check">セルフチェック</a></li>
+          <li><a href="#list">こんな症状はご相談ください</a></li>
+          <li><a href="#approach">当院の治療アプローチ</a></li>
+          <li><a href="faq.html">よくあるご質問</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-cta">
+        <h4>ご予約・お問い合わせ</h4>
+        <p>お気軽にWEBから<br>お問い合わせください。</p>
+        <a href="#reserve" class="btn btn-accent btn-sm">お問い合わせする</a>
+        <a href="#reserve" class="btn btn-outline btn-sm">お問い合わせ</a>
+      </div>
+    </aside>
+
+    <div class="main-content">
+
+      <!-- セルフチェック -->
+      <section id="check">
+        <div class="checklist-card reveal">
+          <h3>こんなお悩みはありませんか?</h3>
+          <p class="desc">2つ以上当てはまる方は、お早めのご来院をおすすめします。</p>
+          <div class="checklist-grid">
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">朝起きると体がこわばっている</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">デスクワーク後の肩こりが辛い</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">頭痛や眼精疲労が続いている</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">腰が重く、立ち上がりが辛い</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">頭痛や目の奥の重さが続いている</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">夜なかなか寝つけない</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">長く続く痛みを根本から見直したい</span></label>
+            <label><input type="checkbox"><span class="box"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></span><span class="lbl">慢性的な不調が続いている</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 症状一覧 -->
+      <section id="list">
+        <h2 class="section-h reveal">
+          <span><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+          こんな症状はご相談ください
+          <span class="en">SYMPTOMS</span>
+        </h2>
+
+        <div class="cat-tabs reveal">
+          <span class="cat-tab active" data-cat="all">すべて</span>
+          <span class="cat-tab" data-cat="back">腰・骨盤</span>
+          <span class="cat-tab" data-cat="neck">肩・首</span>
+          <span class="cat-tab" data-cat="leg">脚・足</span>
+          <span class="cat-tab" data-cat="auto">自律神経</span>
+          <span class="cat-tab" data-cat="sports">慢性症状</span>
+        </div>
+
+        <div class="symptoms-list">
+
+          <article class="symptom-block reveal" data-cat="back">
+            <div class="head"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="腰痛"><span class="tag">腰・骨盤</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3v8M5 7c2 1 3 3 5 3s3-2 5-3M4 17c2-3 4-4 6-4s4 1 6 4"/></svg></span>慢性的な腰痛</h4>
+              <p class="lead">長年の腰痛、ぎっくり腰の繰り返し、デスクワーク後の鈍い痛み——。原因は姿勢の歪みや筋肉のアンバランスにあることが多く、根本からのケアが大切です。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                朝起きると腰が重い / 立ち上がるとき痛む / 長時間座れない
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="neck">
+            <div class="head"><img src="img/ダウンロード (4).jpeg" alt="肩こり"><span class="tag">肩・首</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h12M4 11h12M4 15h8"/></svg></span>肩こり・首こり</h4>
+              <p class="lead">スマホやPC作業による猫背・ストレートネックが原因の肩こり。揉みほぐすだけでなく、姿勢から整えることで再発しにくい体に。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                夕方になると肩が重い / 頭痛や吐き気を伴う / 揉んでもすぐ戻る
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="neck">
+            <div class="head"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80" alt="頭痛"><span class="tag">肩・首</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M10 4V2M10 18v-2M4 10H2M18 10h-2"/></svg></span>頭痛・眼精疲労</h4>
+              <p class="lead">頭痛薬が手放せない、目の奥が痛い——。多くは首・肩の緊張からくる「緊張型頭痛」。原因の筋肉と姿勢にアプローチします。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                月に何度も頭痛がある / 目の奥が重い / 肩こりも併発している
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="back">
+            <div class="head"><img src="https://images.unsplash.com/photo-1554342872-034a06541bad?w=600&q=80" alt="頭痛"><span class="tag">腰・骨盤</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="6" r="2"/><path d="M6 18l2-8h4l2 8M8 13h4"/></svg></span>頭痛・自律神経の乱れ</h4>
+              <p class="lead">出産で開いた骨盤を、無理なくやさしく整えていきます。お子様連れOK。キッズスペースもご用意しています。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                骨盤が広がった気がする / 産前のズボンが入らない / 腰や恥骨が痛む
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="leg">
+            <div class="head"><img src="https://images.unsplash.com/photo-1502224562085-639556652f33?w=600&q=80" alt="膝の痛み"><span class="tag">脚・足</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 3v6l-3 8M13 3v6l3 8M5 17h10"/></svg></span>膝の痛み・違和感</h4>
+              <p class="lead">階段の上り下り、立ち上がりで痛む膝。膝そのものではなく、骨盤や足首のバランスが原因のことも。全体を見て施術します。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                階段で痛む / 正座ができない / 歩くと違和感がある
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="auto">
+            <div class="head"><img src="img/images (1).jpeg" alt="自律神経"><span class="tag">自律神経</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg></span>不眠・自律神経の乱れ</h4>
+              <p class="lead">寝つきが悪い、疲れが抜けない、めまいやだるさ——。背骨・骨盤の歪みから自律神経が乱れていることがあります。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                夜眠れない / 疲れが取れない / なんとなく体調が悪い日が続く
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="sports">
+            <div class="head"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="慢性症状"><span class="tag">慢性症状</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3v14M3 10h14"/><circle cx="10" cy="10" r="7"/></svg></span>慢性的な痛み</h4>
+              <p class="lead">捻挫・肉離れ・テニス肘などの慢性痛に対応。早期回復とパフォーマンス向上を目指したリハビリ・コンディショニングを行います。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                試合前にケガを治したい / 同じ箇所を繰り返す / 復帰までサポートしてほしい
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+          <article class="symptom-block reveal" data-cat="sports">
+            <div class="head"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80" alt="慢性症状"><span class="tag">慢性症状</span></div>
+            <div class="body">
+              <h4><span class="ic"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13l2-5h10l2 5M5 17h10"/><circle cx="6" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/></svg></span>慢性症状後のむちうち</h4>
+              <p class="lead">慢性的な腰痛・しびれ・だるさなど、原因が分かりにくい不調にも対応。状態に合わせて保険診療や実費メニューをご案内します。</p>
+              <div class="signs">
+                <strong>こんな方に</strong>
+                事故後に首が痛む / 頭痛やしびれが残る / 病院では異常なしと言われた
+              </div>
+              <span class="more">詳しく見る ›</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 治療アプローチ -->
+      <section id="approach">
+        <h2 class="section-h reveal">
+          <span><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+          症状への治療アプローチ
+          <span class="en">APPROACH</span>
+        </h2>
+        <p style="font-size:13.5px;color:var(--color-text-sub);margin:0;">症状や状態に合わせて、4つのアプローチを組み合わせて施術いたします。</p>
+        <div class="approach-grid">
+          <div class="approach-card reveal">
+            <div class="ic"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16c4-4 8-4 10 0s6 4 10 0"/><path d="M6 22c4-4 8-4 10 0s6 4 10 0"/></svg></div>
+            <h5>手技療法</h5>
+            <p>筋肉や関節を、手の感覚で丁寧に整えていく当院のベースとなる施術です。</p>
+          </div>
+          <div class="approach-card reveal">
+            <div class="ic"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="6" r="2"/><path d="M16 8v10M10 14l6 4 6-4M11 26l5-8 5 8"/></svg></div>
+            <h5>骨格矯正</h5>
+            <p>姿勢分析の結果に基づき、骨盤・背骨を整えて根本から改善を目指します。</p>
+          </div>
+          <div class="approach-card reveal">
+            <div class="ic"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="20" height="14" rx="2"/><path d="M10 10v-3M22 10v-3M6 16h20"/></svg></div>
+            <h5>電気療法</h5>
+            <p>深部の筋肉に届く電気刺激で、痛みの緩和と血流改善をサポートします。</p>
+          </div>
+          <div class="approach-card reveal">
+            <div class="ic"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22c0-6 4-10 8-10s8 4 8 10"/><circle cx="16" cy="8" r="2"/><path d="M12 26h8"/></svg></div>
+            <h5>運動療法</h5>
+            <p>セルフケアやストレッチをお伝えし、再発予防まで一緒に取り組みます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="consult-cta reveal">
+        <div>
+          <h3>「これって診てもらえる?」と迷ったら</h3>
+          <p>当てはまる症状がなくても大丈夫です。お話を聴くところから始めますので、まずはお気軽にご相談ください。</p>
+        </div>
+        <div class="btns">
+          <a href="#reserve" class="btn btn-accent">お問い合わせする</a>
+          <a href="#reserve" class="btn btn-outline" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.5);color:#fff;">お問い合わせ</a>
+        </div>
+      </div>
+
+      <!-- FAQ mini -->
+      <h2 class="section-h reveal">
+        <span><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+        症状に関するよくあるご質問
+        <span class="en">FAQ</span>
+      </h2>
+      <div class="faq-mini-list">
+        <div><span class="l"><span class="q">Q</span> 病院との併用は可能ですか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 何回くらい通えば改善しますか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 慢性的な症状でも保険は使えますか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 初めてでも相談できますか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 子どもの体の歪みも見てもらえますか?</span><span class="chev">›</span></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>UdaiSite.init('symptoms');</script>
+<script>
+// カテゴリフィルタ
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.cat-tab');
+  if (!tab) return;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  const cat = tab.dataset.cat;
+  document.querySelectorAll('.symptom-block').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

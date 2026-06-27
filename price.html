@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご料金・初めての方 | あおば整骨院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.intro-card {
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.intro-card h3 { font-family: var(--font-jp-serif); font-size: 18px; margin: 0 0 8px; color: var(--color-primary-dark);}
+.intro-card p { font-size: 13px; line-height: 1.9; margin: 0; }
+.intro-card .img-ph { width: 100%; aspect-ratio: 1.2; }
+
+.section-h {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  color: var(--color-primary-dark);
+  display: flex; align-items: center; gap: 8px;
+  margin: 32px 0 18px;
+}
+
+.price-table {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 140px;
+  gap: 16px;
+  padding: 18px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.2s ease;
+}
+.price-row:last-child { border-bottom: none; }
+.price-row:hover { background: var(--color-bg-cream); }
+.price-row .pic {
+  width: 56px; height: 56px;
+  background: var(--color-primary-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary-dark);
+}
+.price-row h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: var(--color-primary-dark);
+}
+.price-row p { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.6; }
+.price-amt {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  color: var(--color-primary-dark);
+  text-align: right;
+  font-weight: 600;
+}
+.price-amt small { font-size: 12px; font-weight: 400; color: var(--color-text-sub); }
+
+.note { font-size: 11px; color: var(--color-text-light); margin-top: 10px; line-height: 1.7;}
+
+.insurance-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 22px;
+  margin-top: 16px;
+}
+.insurance-card p { font-size: 13px; line-height: 1.9; margin: 0 0 8px; }
+.insurance-note {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+  margin-top: 12px;
+}
+
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-top: 16px;
+}
+.step-card {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 24px 16px 18px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.step-card:hover { transform: translateY(-3px); }
+.step-card .badge {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+.step-card .ic {
+  width: 56px; height: 56px;
+  margin: 8px auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.step-card h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 14px; margin: 0 0 4px; color: var(--color-primary-dark);
+}
+.step-card p { font-size: 11px; color: var(--color-text-sub); margin: 0; line-height: 1.7; }
+
+.belongings {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.belongings h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px; color: var(--color-primary-dark);
+  margin: 0 0 8px;
+}
+.belongings p, .belongings ul { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.9; padding-left: 1.2em;}
+
+.faq-mini-list { display: grid; gap: 10px; margin-top: 12px;}
+.faq-mini-list > div {
+  background: #fff;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.faq-mini-list > div:hover { border-color: var(--color-primary); }
+.faq-mini-list .l { display: flex; gap: 10px; align-items: center; }
+.faq-mini-list .q { color: var(--color-primary); font-family: var(--font-mono); font-weight: 700; }
+.faq-mini-list .chev { color: var(--color-text-light); }
+
+.faq-more-btn { text-align: center; margin-top: 16px; }
+.faq-more-btn a {
+  display: inline-block; padding: 12px 32px;
+  background: #fff; color: var(--color-primary-dark);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  font-size: 13px; transition: all 0.2s ease;
+}
+.faq-more-btn a:hover { background: var(--color-primary-bg); border-color: var(--color-primary); }
+
+@media (max-width: 960px) {
+  .intro-card { grid-template-columns: 1fr; }
+  .intro-card .img-ph { max-width: 180px; margin: 0 auto; }
+  .price-row { grid-template-columns: 48px 1fr; gap: 12px; padding: 16px; }
+  .price-amt { grid-column: 1/-1; text-align: left; padding-left: 60px; font-size: 18px; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .belongings { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <nav class="breadcrumb">
+    <ol>
+      <li><a href="index.html">あおば整骨院トップ</a></li>
+      <li>ご料金・初めての方</li>
+    </ol>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-icon reveal">
+      <div class="icon-circle">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#5b8a3a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 50c-10-6-18-14-18-24a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 10-8 18-18 24z"/>
+        </svg>
+      </div>
+      <div class="ja">ご料金・<br>初めての方</div>
+    </div>
+    <div class="page-hero-title reveal">
+      <h1>ご料金・初めての方</h1>
+      <p class="lead">
+        安心して通っていただけるよう、料金体系をわかりやすくご案内しています。<br>
+        初めての方にもわかりやすく、丁寧にご対応いたします。
+      </p>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav">
+        <ul>
+          <li><a href="price.html" class="active">料金一覧</a></li>
+          <li><a href="price.html">保険施術について</a></li>
+          <li><a href="price.html">初めての方へ</a></li>
+          <li><a href="faq.html">よくあるご質問</a></li>
+          <li><a href="price.html">お持ち物・服装について</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-cta">
+        <h4>ご予約・お問い合わせ</h4>
+        <p>お気軽にWEBから<br>お問い合わせください。</p>
+        <a href="#reserve" class="btn btn-accent btn-sm">お問い合わせする</a>
+        <a href="#reserve" class="btn btn-outline btn-sm">📞 お問い合わせ</a>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <div class="intro-card reveal">
+        <div>
+          <h3>ご料金についてのご案内</h3>
+          <p>当院は明朗会計を心がけています。初回はカウンセリング・検査・施術を含めた料金で、丁寧にご対応いたします。</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="ご案内" style="width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:12px;">
+      </div>
+
+      <h2 class="section-h reveal">
+        <span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+        メニュー案内 <span style="font-size:12px;color:var(--color-text-sub);font-family:var(--font-jp);font-weight:400;">(詳細はお問い合わせください)</span>
+      </h2>
+      <div class="price-table">
+        <div class="price-row reveal">
+          <div class="pic"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="4" width="16" height="20" rx="2"/><path d="M10 10h8M10 14h8M10 18h6"/></svg></div>
+          <div>
+            <h5>初回カウンセリング</h5>
+            <p>症状の経過や生活習慣を伺い、痛みの原因と施術方針をご説明します。</p>
+          </div>
+          <div class="price-amt">要<small>確認</small></div>
+        </div>
+        <div class="price-row reveal">
+          <div class="pic"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="8" r="3"/><path d="M9 14h10v10H9z"/></svg></div>
+          <div>
+            <h5>トリガーポイント療法</h5>
+            <p>筋肉深部の痛みの引き金へ直接アプローチし、慢性症状の根本改善を目指します。</p>
+          </div>
+          <div class="price-amt">要<small>確認</small></div>
+        </div>
+        <div class="price-row reveal">
+          <div class="pic"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 6c-4 0-7 3-7 6s3 6 7 6 7-3 7-6-3-6-7-6z"/><path d="M9 18l-2 6h14l-2-6"/></svg></div>
+          <div>
+            <h5>実費メニュー</h5>
+            <p>肩こり・腰痛・頭痛・自律神経の乱れなど、状態に合わせた実費メニューをご用意しています。</p>
+          </div>
+          <div class="price-amt">要<small>確認</small></div>
+        </div>
+        <div class="price-row reveal">
+          <div class="pic"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6" r="2"/><path d="M6 14l4-4 4 4 4-2 4 4M6 22l3-6 5-2 4 6 4 4"/></svg></div>
+          <div>
+            <h5>保険診療</h5>
+            <p>保険適用の可否は症状や負傷原因により異なります。ご来院時に内容をご説明します。</p>
+          </div>
+          <div class="price-amt">要<small>確認</small></div>
+        </div>
+      </div>
+      <p class="note">※実費メニューの詳細や料金は、症状を確認したうえでご案内します。お気軽にお問い合わせください。</p>
+
+      <h2 class="section-h reveal">
+        <span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+        保険施術について
+      </h2>
+      <div class="insurance-card reveal">
+        <p>健康保険の対象は、骨折・脱臼・打撲・捻挫などの「急性のケガ」が中心となります。慢性的な肩こりや腰痛などの場合は、自費施術となる場合がございます。</p>
+        <p>症状が判別しにくい場合は、まずはお気軽にご相談ください。</p>
+        <div class="insurance-note">※保険証をご持参のうえ、施術内容や料金については事前にご説明いたしますのでご安心ください。</div>
+      </div>
+
+      <h2 class="section-h reveal">
+        <span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+        初めての方へ
+      </h2>
+      <p style="font-size:13px;color:var(--color-text-sub);">ご来院から会計までの流れをご案内します。</p>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="badge">STEP 01</div>
+          <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="8" width="28" height="22" rx="2"/><path d="M12 16h16M12 20h16M12 24h10"/></svg></div>
+          <h5>ご予約</h5>
+          <p>WEBから当院ご来院日時をご予約ください。</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="badge">STEP 02</div>
+          <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="20" cy="14" r="6"/><path d="M8 32c0-7 5-12 12-12s12 5 12 12"/></svg></div>
+          <h5>ご来院・受付</h5>
+          <p>受付で問診票をご記入いただき、症状や希望を伺います。</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="badge">STEP 03</div>
+          <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="20" cy="20" r="14"/><path d="M14 20l4 4 8-8"/></svg></div>
+          <h5>カウンセリング・検査</h5>
+          <p>姿勢分析や検査を行い、適切な施術プランをご提案します。</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="badge">STEP 04</div>
+          <div class="ic"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 26c8-6 14-6 20 0M6 18c8-6 14-6 20 0"/><circle cx="32" cy="14" r="3"/></svg></div>
+          <h5>施術・ご説明</h5>
+          <p>施術後はセルフケアやアドバイスをご説明し、お会計となります。</p>
+        </div>
+      </div>
+
+      <div class="belongings reveal">
+        <div>
+          <h5>お持ち物</h5>
+          <ul>
+            <li>健康保険証(お持ちの方)</li>
+            <li>交通費(お薬や手帳など)</li>
+            <li>お薬手帳(お持ちの方)</li>
+          </ul>
+        </div>
+        <div>
+          <h5>服装</h5>
+          <p>動きやすい服装でお越しください。<br>お着替えのご用意もございます。<br>お忘れの場合もお声かけください。</p>
+        </div>
+      </div>
+
+      <h2 class="section-h reveal">
+        <span><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>
+        よくあるご質問
+      </h2>
+      <div class="faq-mini-list">
+        <div><span class="l"><span class="q">Q</span> 予約は必要ですか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> どのくらいの間隔で通えばいいですか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 保険は使えますか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 子どもも一緒に予約できますか?</span><span class="chev">›</span></div>
+        <div><span class="l"><span class="q">Q</span> 駐車場はありますか?</span><span class="chev">›</span></div>
+      </div>
+      <div class="faq-more-btn"><a href="faq.html">よくあるご質問をすべて見る</a></div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/site.js"></script>
+<script>UdaiSite.init('menu');</script>
+</body>
+</html>
